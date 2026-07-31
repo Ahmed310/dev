@@ -12,8 +12,6 @@ const isActive = (seg: string) => path === (seg === '' ? (b || '/') : `${b}/${se
       <a href={to('')} class={isActive('') ? 'active' : ''}>home</a>
       <a href={`${to('')}#experience`}>experience</a>
       <a href={`${to('')}#work`}>work</a>
-      <a href={to('blog')} class={isActive('blog') ? 'active' : ''}>blog</a>
-      <a href={`${to('')}resume.pdf`} target="_blank" rel="noopener" data-track="resume_click" data-track-label="resume_nav">résumé</a>
     </div>
   </div>
 </nav>

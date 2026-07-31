@@ -13,7 +13,7 @@ body{
 }
 a{color:var(--link); text-decoration:none;}
 a:hover{text-decoration:underline; text-underline-offset:3px;}
-.wrap{max-width:720px; margin:0 auto; padding:0 24px;}
+.wrap{max-width:880px; margin:0 auto; padding:0 24px;}
 
 /* nav */
 nav{
@@ -35,7 +35,7 @@ main{padding:72px 0 40px; min-height:calc(100vh - 200px);}
 .eyebrow{font-family:var(--mono); font-size:13px; color:var(--accent-dim); margin:0 0 20px; letter-spacing:1px;}
 h1.hero{
   font-size:22px; line-height:1.4; font-weight:600; letter-spacing:-.2px;
-  margin:0 0 34px; color:#eef1f6; max-width:640px;
+  margin:0 0 34px; color:#eef1f6;
 }
 .lead{font-size:18px; color:#cdd3dd; max-width:600px; margin:0 0 30px;}
 .lead strong{color:#7ee1c4; font-weight:700;}
@@ -205,13 +205,24 @@ footer .wrap{display:flex; flex-wrap:wrap; gap:20px; align-items:center; justify
 .gcard-body p{margin:5px 0 0; color:var(--muted); font-size:11px; line-height:1.42;}
 .gcard-body .gcta{display:block; margin-top:auto; padding-top:11px;}
 
-/* ===== inline detail panel (expands within the grid, in place of a card) ===== */
+/* ===== inline detail panel (expands within the grid, in place of a card) =====
+   Deliberately darker than both the page background and the cards (which sit
+   a shade lighter, as "raised" surfaces), plus an inset top shadow and a
+   pointer triangle back to the specific card that opened it, so it reads as
+   one level below the grid rather than another same-level block. */
+.work-grid, .games-grid{position:relative;}
 .pcard.is-open, .gcard.is-open{border-color:var(--accent);}
 .is-open .pcta{transform:scaleY(-1);}
 .card-panel{
-  grid-column:1/-1; position:relative; background:#0e1116; border:1px solid var(--border);
-  border-radius:14px; padding:32px 30px 34px; margin:2px 0 4px;
+  grid-column:1/-1; position:relative; background:#08090b; border:1px solid var(--border);
+  border-radius:14px; padding:34px 30px 34px; margin:0 6px 4px;
+  box-shadow:inset 0 10px 16px -12px rgba(0,0,0,.8);
   animation:panel-in .18s ease;
+}
+.card-panel::before{
+  content:''; position:absolute; top:-9px; left:var(--arrow-x, 50%); transform:translateX(-50%);
+  width:0; height:0; border-left:9px solid transparent; border-right:9px solid transparent;
+  border-bottom:9px solid #08090b;
 }
 @keyframes panel-in{from{opacity:0; transform:translateY(-6px);} to{opacity:1; transform:translateY(0);}}
 .panel-close{position:absolute; top:14px; right:16px; width:34px; height:34px; border-radius:8px; background:transparent; border:1px solid var(--border); color:var(--muted); font-size:15px; cursor:pointer; line-height:1;}
@@ -257,11 +268,13 @@ body{position:relative;}
 .radar-rings{position:absolute; inset:0; width:100%; height:100%;}
 .radar-sweep{position:absolute; left:50%; top:18px; width:1500px; height:1500px; margin-left:-750px; margin-top:-750px; border-radius:50%; background:conic-gradient(from 92deg, rgba(126,225,196,.18), rgba(126,225,196,0) 44deg, transparent); animation:sa-spin 7s linear infinite;}
 @keyframes sa-radar{0%{r:150px;opacity:.6}80%{opacity:.06}100%{r:620px;opacity:0}}
-.col-deco{position:absolute; top:0; left:50%; transform:translateX(-50%); width:720px; max-width:100%; height:100%; z-index:-1; pointer-events:none;}
+.col-deco{position:absolute; top:0; left:50%; transform:translateX(-50%); width:880px; max-width:100%; height:100%; z-index:-1; pointer-events:none;}
 .deco{pointer-events:none; opacity:.7;}
 .deco svg{display:block; height:78px; width:auto;}
 .deco-top{position:absolute; top:90px; right:2px;}
 .deco-bottom{position:absolute; top:150px; right:20px;}
+.deco-top-left{position:absolute; top:90px; left:2px; transform:scaleX(-1);}
+.deco-bottom-left{position:absolute; top:150px; left:20px; transform:scaleX(-1);}
 @media (max-width:1180px){ .col-deco{display:none;} }
 .nd{fill:rgba(126,225,196,.72); animation:sa-pulse 3s ease-in-out infinite alternate;}
 .nd:nth-of-type(2){animation-delay:.5s} .nd:nth-of-type(3){animation-delay:1s} .nd:nth-of-type(4){animation-delay:1.5s} .nd:nth-of-type(5){animation-delay:.8s}
@@ -293,7 +306,7 @@ body{position:relative;}
  100%{transform:translate(0,-6px)}
 }
 
-.home-intro{max-width:600px;}
+.home-intro{max-width:720px;}
 .home-intro .hero{font-family:var(--mono); color:#f3f6fa; font-weight:700; font-size:34px; line-height:1.28; letter-spacing:-.4px; margin:0 0 22px;}
 @media (max-width:640px){ .home-intro .hero{font-size:25px;} }
 .home-intro .prose p{font-family:var(--mono); font-size:14.5px; line-height:1.85; color:#c2c8d2;}

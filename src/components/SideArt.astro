@@ -40,6 +40,8 @@ const c = cfg[page] || cfg.home;
 <div class="col-deco" aria-hidden="true">
   <div class={`deco deco-top${c.top === 'reticle' ? ' wander' : ''}`} set:html={motifs[c.top]}></div>
   <div class="deco deco-bottom" set:html={motifs[c.bottom]}></div>
+  <div class={`deco deco-top-left${c.top === 'reticle' ? ' wander' : ''}`} set:html={motifs[c.top]}></div>
+  <div class="deco deco-bottom-left" set:html={motifs[c.bottom]}></div>
 </div>
 
 <script is:inline>

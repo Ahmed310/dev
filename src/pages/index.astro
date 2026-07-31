@@ -325,6 +325,12 @@ const experience = [
 
     panel.append(closeBtn, panelBody);
     lastInRow.after(panel);
+    // Points the panel's connector arrow at the card that was actually
+    // clicked, not just the row's last card. Measured from the panel's own
+    // rendered edge (post-insertion) rather than the grid's, so the panel's
+    // margin/border don't throw off the arrow's alignment with the card.
+    const arrowX = trigger.getBoundingClientRect().left + trigger.offsetWidth / 2 - panel.getBoundingClientRect().left;
+    panel.style.setProperty('--arrow-x', arrowX + 'px');
 
     trigger.setAttribute('aria-expanded', 'true');
     trigger.classList.add('is-open');
