@@ -85,6 +85,7 @@ const projects = [
 
 const games = [
   { id: 'pokervr', name: 'PokerVR', yr: '2018–19', icon: 'PV', youtube: '5L2ZmlkTF1Y',
+    short: 'Draw calls cut ~40 → 1; shipped on 3 platforms',
     desc: 'Social VR poker with a live community, ported to Oculus Quest as a ground-up rebuild and shipped on the store. I owned the systems that let a small team move fast across Rift, Gear/Go and Quest: an automated character pipeline, a draw-call optimization that took the friends UI from roughly 40 draw calls to 1, and a single-codebase build pipeline spanning every platform.',
     body: [
       { h: 'Automated character pipeline', p: 'Adding a new avatar was a manual, hour-long job. I built a Unity editor tool that generates platform-specific prefabs (Rift and Gear/Quest) from an FBX, driven by XML meta data, cutting integration from over an hour to under 5 minutes.',
@@ -97,12 +98,37 @@ const games = [
         post: ['Read the write-up: build pipeline and single codebase', 'https://medium.com/@m.ahmed310.ma/build-pipeline-and-single-codebase-management-in-pokervr-9f1547ac5b2d'] },
     ],
     links: [] },
-  { id: 'eboh', name: 'Epic Battles of History', yr: '2014–18', video: '/media/games/eboh_game.mp4', desc: 'Historical strategy card game shipped on Steam. As <strong>client-side lead</strong> I set up each of the core game systems, then onboarded junior developers, distributed the work across the team and led it day to day, while still building major features myself. I owned the <strong>editor tooling</strong> and <strong>build automation</strong>, and solved the 2D and 3D art-pipeline integration. I added a <strong>patching system</strong> that shipped only the diff, so players got fast incremental updates instead of full re-downloads. Another major feature was the <strong>replay system</strong>: matches were re-run as a non-interactive <strong>simulation</strong> driven purely by the recorded match history and commands, so any game could be played back exactly as it happened. I also took the title <strong>cross-platform</strong>.', links: [['steam', 'https://store.steampowered.com/app/718750/Epic_Battles_of_History/']] },
-  { id: 'coda', name: 'Coda Quest', yr: '2014–18', vimeo: '202066411', icon: 'CQ', desc: 'An online educational RPG that taught kids real skills through play. I worked across the client and server gameplay systems: a <strong>crafting system</strong> for combining materials into new gear, a <strong>player-to-player trading system</strong> with the validation and safeguards an in-game economy needs, and <strong>NPC behavior</strong> that drove quests and world interactions. On the networking side I built the <strong>client/server zone-selection system</strong> that routed players into the correct world zones and kept them synchronized as they moved between areas, so the world stayed populated and responsive.', links: [['watch on vimeo', 'https://vimeo.com/202066411']] },
-  { id: 'cthulhu', name: 'Cthulhu Realms', yr: '2014–18', icon: 'CR', youtube: '5GBTm6v-sNQ', desc: 'Digital card game. As a <strong>junior developer</strong> I built the <strong>entire game UI</strong>, back when the new <strong>Unity UI (uGUI)</strong> had only just launched, so a lot of it meant working the system out from first principles.', links: [['play store', 'https://play.google.com/store/apps/details?id=com.whitewizardgames.cthulhurealms']] },
-  { id: 'widget', name: 'Widget (UI) Manager', yr: '2016', icon: 'WM', video: '/media/games/widget_manager.mp4', desc: 'Code-free UI animation and management tool, adopted studio-wide and published on the Unity Asset Store.', links: [['asset store', 'https://assetstore.unity.com/packages/tools/gui/widget-ui-manager-57802'], ['video', 'https://www.youtube.com/watch?v=mzMo7oM5Qcw']] },
-  { id: 'rgb', name: 'RGB Box Runner', yr: '2015', icon: 'RB', video: '/media/games/rgb_box_runner.mp4', desc: 'A fast-paced endless runner in C#/XNA, built <strong>from scratch</strong> during university summer breaks and featured by Microsoft on the Windows Phone Store in 4 countries. I designed the whole game as <strong>reusable modules</strong>. <strong>Level generation</strong> reads a text file and stitches segments together so the world feels endless, and the same <strong>tile map</strong> both draws the level and drives <strong>collision detection</strong>. UI, buttons and input were built as reusable components, and characters animate through a <strong>sprite-based animation</strong> component. For performance on phones I drew only the <strong>tiles visible on screen</strong>, and each collision check tests the player against just the <strong>9 surrounding tiles</strong> instead of the whole map.', links: [['video', 'https://www.youtube.com/watch?v=dCu4jFfOUMU']] },
-  { id: 'brawl', name: 'Brawl Stars Prototype', yr: '2021', icon: 'BS', video: '/media/games/map_editor.mp4', videoCap: 'The custom map editor I built for designing and iterating on arenas.', demo: { yt: '0tlP0HOWCVc', cap: 'Gameplay demo: authoritative server, client-side prediction and lag compensation.' }, desc: 'A hobby prototype recreating Brawl Stars-style top-down multiplayer in Unity. The server is <strong>fully authoritative</strong>, written in C# with <strong>ENet-CSharp</strong> for networking. On top of it I implemented <strong>client-side prediction</strong>, <strong>lag compensation</strong>, and <strong>Network LOD</strong> (each player keeps a proximity list of nearby entities), plus <strong>custom 2D physics</strong> on the server for entity and map collision. I also built a dedicated <strong>map editor</strong> for designing arenas.', links: [['gameplay demo', 'https://www.youtube.com/watch?v=0tlP0HOWCVc']] },
+  { id: 'eboh', name: 'Epic Battles of History', yr: '2014–18', video: '/media/games/eboh_game.mp4', short: 'Client-side lead; shipped on Steam', desc: 'Historical strategy card game shipped on Steam. As <strong>client-side lead</strong> I set up each of the core game systems, then onboarded junior developers, distributed the work across the team and led it day to day, while still building major features myself. I owned the <strong>editor tooling</strong> and <strong>build automation</strong>, and solved the 2D and 3D art-pipeline integration. I added a <strong>patching system</strong> that shipped only the diff, so players got fast incremental updates instead of full re-downloads. Another major feature was the <strong>replay system</strong>: matches were re-run as a non-interactive <strong>simulation</strong> driven purely by the recorded match history and commands, so any game could be played back exactly as it happened. I also took the title <strong>cross-platform</strong>.', links: [['steam', 'https://store.steampowered.com/app/718750/Epic_Battles_of_History/']] },
+  { id: 'coda', name: 'Coda Quest', yr: '2014–18', vimeo: '202066411', icon: 'CQ', short: 'Full client + server gameplay systems', desc: 'An online educational RPG that taught kids real skills through play. I worked across the client and server gameplay systems: a <strong>crafting system</strong> for combining materials into new gear, a <strong>player-to-player trading system</strong> with the validation and safeguards an in-game economy needs, and <strong>NPC behavior</strong> that drove quests and world interactions. On the networking side I built the <strong>client/server zone-selection system</strong> that routed players into the correct world zones and kept them synchronized as they moved between areas, so the world stayed populated and responsive.', links: [['watch on vimeo', 'https://vimeo.com/202066411']] },
+  { id: 'cthulhu', name: 'Cthulhu Realms', yr: '2014–18', icon: 'CR', youtube: '5GBTm6v-sNQ', short: 'Built the entire UI as a junior dev', desc: 'Digital card game. As a <strong>junior developer</strong> I built the <strong>entire game UI</strong>, back when the new <strong>Unity UI (uGUI)</strong> had only just launched, so a lot of it meant working the system out from first principles.', links: [['play store', 'https://play.google.com/store/apps/details?id=com.whitewizardgames.cthulhurealms']] },
+  { id: 'widget', name: 'Widget (UI) Manager', yr: '2016', icon: 'WM', video: '/media/games/widget_manager.mp4', short: 'Studio-wide tool; on Unity Asset Store', desc: 'Code-free UI animation and management tool, adopted studio-wide and published on the Unity Asset Store.', links: [['asset store', 'https://assetstore.unity.com/packages/tools/gui/widget-ui-manager-57802'], ['video', 'https://www.youtube.com/watch?v=mzMo7oM5Qcw']] },
+  { id: 'rgb', name: 'RGB Box Runner', yr: '2015', icon: 'RB', video: '/media/games/rgb_box_runner.mp4', short: 'Featured by Microsoft in 4 countries', desc: 'A fast-paced endless runner in C#/XNA, built <strong>from scratch</strong> during university summer breaks and featured by Microsoft on the Windows Phone Store in 4 countries. I designed the whole game as <strong>reusable modules</strong>. <strong>Level generation</strong> reads a text file and stitches segments together so the world feels endless, and the same <strong>tile map</strong> both draws the level and drives <strong>collision detection</strong>. UI, buttons and input were built as reusable components, and characters animate through a <strong>sprite-based animation</strong> component. For performance on phones I drew only the <strong>tiles visible on screen</strong>, and each collision check tests the player against just the <strong>9 surrounding tiles</strong> instead of the whole map.', links: [['video', 'https://www.youtube.com/watch?v=dCu4jFfOUMU']] },
+  { id: 'brawl', name: 'Brawl Stars Prototype', yr: '2021', icon: 'BS', video: '/media/games/map_editor.mp4', videoCap: 'The custom map editor I built for designing and iterating on arenas.', demo: { yt: '0tlP0HOWCVc', cap: 'Gameplay demo: authoritative server, client-side prediction and lag compensation.' }, short: 'Authoritative server; client prediction', desc: 'A hobby prototype recreating Brawl Stars-style top-down multiplayer in Unity. The server is <strong>fully authoritative</strong>, written in C# with <strong>ENet-CSharp</strong> for networking. On top of it I implemented <strong>client-side prediction</strong>, <strong>lag compensation</strong>, and <strong>Network LOD</strong> (each player keeps a proximity list of nearby entities), plus <strong>custom 2D physics</strong> on the server for entity and map collision. I also built a dedicated <strong>map editor</strong> for designing arenas.', links: [['gameplay demo', 'https://www.youtube.com/watch?v=0tlP0HOWCVc']] },
+];
+
+const experience = [
+  { role: 'Senior Software Developer', company: 'Immersed Inc.', url: 'https://immersed.com/', dates: 'Nov 2022 – Present',
+    points: [
+      'Replaced Photon Fusion with my own networking framework (Entangle), cutting monthly cloud infrastructure cost by ~65%.',
+      'Scaled a single shared VR room to 100+ concurrent users via area-of-interest filtering and delta replication.',
+      'Owned the real-time collaboration feature end to end: networked avatars, spatial voice, and a cross-platform VoIP stack.',
+    ] },
+  { role: 'Senior Software Developer', company: 'Arthur Technologies', url: 'https://arthur.digital/', dates: 'Dec 2019 – Oct 2022',
+    points: [
+      'Led a ground-up WebGL re-architecture that replaced costly AWS AppStream streaming with install-free browser access.',
+      'Got 100+ users into one VR room on standalone Quest with network LOD and a Smart Loading System.',
+      'Designed a networked physics microservice and a fault-tolerant DLC/content-delivery system.',
+    ] },
+  { role: 'Senior Software Developer', company: 'Mega Particle (PokerVR)', dates: 'Apr 2018 – Nov 2019',
+    points: [
+      'Ported PokerVR to Oculus Quest in 6 months as a ground-up rebuild, shipped on the Oculus Store on schedule.',
+      'Built studio-wide build automation and an automated character pipeline, cutting per-character setup from ~3 hours to 5-10 minutes.',
+    ] },
+  { role: 'Game Engineer (Junior to Senior)', company: 'Frag Games', dates: 'Nov 2014 – Mar 2018',
+    points: [
+      'Led client-side architecture and core gameplay for Epic Battles of History, shipped on Steam.',
+      'Built crafting, trading, and zone-selection systems for Coda Quest, and mentored client engineers.',
+    ] },
 ];
 ---
 <Base title="Muhammad Ahmed · game developer & real-time systems" decor="projects">
@@ -118,13 +144,20 @@ const games = [
         <p>That stack is open: <strong>FigNet</strong>, a transport-agnostic .NET networking framework; <strong>Entangle</strong>, the room layer that scales a single room past 300 players; and <strong>FnVoice</strong>, a voice engine that replaces a commercial dependency. I trust measurements more than opinions, like working close to the metal (.NET, Unity, a fair amount of C++ interop), and like handing other engineers tools that make the hard thing easy.</p>
       </div>
 
+      <div class="metrics hero-metrics">
+        <div class="metric"><b>11+</b><span>years experience</span></div>
+        <div class="metric"><b>300+</b><span>players / room</span></div>
+        <div class="metric"><b>~65%</b><span>infra cost cut</span></div>
+        <div class="metric"><b>6,000+</b><span>NuGet downloads</span></div>
+      </div>
+
       <div class="stack">
         <span class="k">stack</span>
         <span class="v"><span>C#</span><span>.NET&nbsp;8</span><span>Unity</span><span>C/C++</span><span>WebGL</span><span>AWS</span><span>real-time&nbsp;netcode</span></span>
       </div>
       </div>
 
-      <h2>featured work</h2>
+      <h2 id="work">featured work</h2>
 
       <div class="work-grid">
         {projects.map((p) => (
@@ -138,9 +171,23 @@ const games = [
             <div class="pcard-body">
               <h3>{p.title}</h3>
               <p>{p.card}</p>
+              <div class="pcard-metrics">{p.metrics.map((m) => (<span><b>{m[0]}</b> {m[1]}</span>))}</div>
               <span class="pcta">view case study &rarr;</span>
             </div>
           </button>
+        ))}
+      </div>
+
+      <h2 id="experience">experience</h2>
+      <div class="timeline">
+        {experience.map((e) => (
+          <div class="tl-row">
+            <div class="tl-head">
+              <span class="tl-role">{e.role} · {e.url ? <a class="tl-co" href={e.url} target="_blank" rel="noopener">{e.company}</a> : <span class="tl-co">{e.company}</span>}</span>
+              <span class="tl-dates">{e.dates}</span>
+            </div>
+            <ul>{e.points.map((pt) => (<li>{pt}</li>))}</ul>
+          </div>
         ))}
       </div>
 
@@ -157,7 +204,7 @@ const games = [
                 ? <video class="card-video" src={`${b}${g.video}#t=0.1`} muted loop playsinline preload="metadata"></video>
                 : <span class="gicon">{g.icon}</span>}
             </div>
-            <div class="gcard-body"><h4>{g.name}</h4><span class="yr">{g.yr}</span><span class="pcta gcta">view &rarr;</span></div>
+            <div class="gcard-body"><h4>{g.name}</h4><span class="yr">{g.yr}</span><p>{g.short}</p><span class="pcta gcta">view &rarr;</span></div>
           </button>
         ))}
       </div>

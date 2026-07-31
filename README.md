@@ -56,6 +56,7 @@ builds are silent by design. **If the site moves to a custom domain, update the 
 | `video_play`         | modal `<video>` user-initiated play       | `label` (file), `project`      |
 | `video_complete`     | non-looping `<video>` played to end       | `label`, `project`             |
 | `social_click`       | footer github/linkedin/blog               | `label`, `link_url`            |
+| `resume_click`       | nav/footer résumé download                | `label`, `link_url`            |
 | `contact_click`      | footer email (mailto)                     | `label`, `link_url`            |
 
 Notes:

@@ -45,10 +45,6 @@ h1.hero{
 h2{font-size:15px; font-family:var(--mono); font-weight:500; color:var(--muted); letter-spacing:.5px; margin:44px 0 18px; text-transform:lowercase;}
 h3{font-size:19px; font-weight:600; color:#eef1f6; margin:0 0 6px;}
 
-/* home cta row */
-.cta{display:flex; flex-wrap:wrap; gap:24px; font-family:var(--mono); font-size:14px; margin-top:6px;}
-.cta a{color:var(--accent);}
-
 /* stack line */
 .stack{
   font-family:var(--mono); font-size:13px; color:var(--muted);
@@ -59,26 +55,6 @@ h3{font-size:19px; font-weight:600; color:#eef1f6; margin:0 0 6px;}
 .stack .v span + span::before{content:"·"; color:var(--faint); margin:0 8px;}
 
 .meta{color:var(--muted); font-size:14px; margin-top:30px;}
-
-/* project cards */
-.cards{display:flex; flex-direction:column; gap:14px; margin:18px 0 8px;}
-.card{
-  display:block; border:1px solid var(--border); border-radius:12px;
-  padding:20px 22px; background:var(--bg-2); transition:border-color .15s ease;
-}
-.card:hover{border-color:#2b3441; text-decoration:none;}
-.card .role{font-family:var(--mono); font-size:12px; color:var(--accent-dim); letter-spacing:.5px; margin:0 0 8px;}
-.card h3{margin:0 0 8px;}
-.card p{margin:0; color:var(--muted); font-size:15px; line-height:1.6;}
-.card .tags{margin-top:12px; font-family:var(--mono); font-size:12px; color:var(--faint);}
-
-/* simple lists */
-.pastwork{list-style:none; padding:0; margin:8px 0 0;}
-.pastwork li{padding:9px 0; border-top:1px solid var(--border); color:var(--muted); font-size:15px; display:flex; justify-content:space-between; gap:16px;}
-.pastwork li a{color:var(--text);}
-.pastwork .yr{font-family:var(--mono); font-size:13px; color:var(--faint); white-space:nowrap;}
-
-.note{color:var(--muted); font-size:15px;}
 
 /* footer */
 footer{border-top:1px solid var(--border); margin-top:56px; padding:26px 0 60px;}
@@ -95,7 +71,6 @@ footer .wrap{display:flex; flex-wrap:wrap; gap:20px; align-items:center; justify
 }
 
 /* projects: rich cards */
-.card .pintro{color:#cdd3dd; font-size:15.5px; line-height:1.65; margin:0 0 4px;}
 .metrics{display:flex; flex-wrap:wrap; gap:10px; margin:14px 0 4px;}
 .metric{background:var(--bg); border:1px solid var(--border); border-radius:8px; padding:8px 13px; min-width:96px;}
 .metric b{display:block; font-family:var(--mono); font-size:18px; font-weight:500; color:#eef1f6; line-height:1.2;}
@@ -110,19 +85,17 @@ footer .wrap{display:flex; flex-wrap:wrap; gap:20px; align-items:center; justify
   color:var(--faint); font-family:var(--mono); font-size:12.5px; text-align:center;
   padding:16px; background:#0d1015;
 }
-.card .links{margin-top:14px; font-family:var(--mono); font-size:13px; display:flex; flex-wrap:wrap; gap:18px;}
-.card .links a{color:var(--accent);}
-
-/* games & tools list */
-.games{display:flex; flex-direction:column; margin-top:8px;}
-.game{padding:16px 0; border-top:1px solid var(--border);}
-.game-head{display:flex; justify-content:space-between; align-items:baseline; gap:12px;}
-.game-head a{color:#eef1f6; font-size:16px; font-weight:600;}
-.game-head a:hover{color:var(--accent); text-decoration:none;}
-.game .yr{font-family:var(--mono); font-size:12.5px; color:var(--faint); white-space:nowrap;}
-.game-desc{color:var(--muted); font-size:14.5px; margin:5px 0 0; line-height:1.6;}
-.glinks{margin-top:8px; font-family:var(--mono); font-size:12.5px; display:flex; flex-wrap:wrap; gap:16px;}
-.glinks a{color:var(--accent);}
+/* experience timeline */
+.timeline{display:flex; flex-direction:column; margin:8px 0 0;}
+.tl-row{padding:18px 0; border-top:1px solid var(--border);}
+.tl-row:first-child{border-top:0; padding-top:8px;}
+.tl-head{display:flex; flex-wrap:wrap; justify-content:space-between; align-items:baseline; gap:6px 16px;}
+.tl-role{font-size:16px; font-weight:600; color:#eef1f6;}
+.tl-co{color:var(--accent); font-weight:600;}
+.tl-co:hover{text-decoration:underline;}
+.tl-dates{font-family:var(--mono); font-size:12.5px; color:var(--faint); white-space:nowrap;}
+.tl-row ul{margin:9px 0 0; padding-left:18px;}
+.tl-row li{color:var(--muted); font-size:14px; line-height:1.6; margin:0 0 4px;}
 
 /* blog index */
 .postlist{display:flex; flex-direction:column; margin-top:8px;}
@@ -193,7 +166,9 @@ footer .wrap{display:flex; flex-wrap:wrap; gap:20px; align-items:center; justify
 .badge.library{background:rgba(160,157,240,.14); color:#a9a6f0; border:1px solid rgba(160,157,240,.28);}
 .pcard-body{padding:14px 15px 16px;}
 .pcard-body h3{margin:0 0 6px; font-size:16px;}
-.pcard-body p{margin:0 0 12px; color:var(--muted); font-size:13.5px; line-height:1.55;}
+.pcard-body p{margin:0 0 10px; color:var(--muted); font-size:13.5px; line-height:1.55;}
+.pcard-metrics{display:flex; flex-wrap:wrap; gap:3px 12px; margin:0 0 12px; font-family:var(--mono); font-size:11.5px; color:var(--muted);}
+.pcard-metrics b{color:#eef1f6; font-weight:600;}
 .pcta{font-family:var(--mono); font-size:12.5px; color:var(--accent);}
 
 /* games grid */
@@ -261,6 +236,7 @@ footer .wrap{display:flex; flex-wrap:wrap; gap:20px; align-items:center; justify
 .gcard-body{padding:11px 13px 13px; display:flex; flex-direction:column; flex:1 1 auto;}
 .gcard-body h4{margin:0; font-size:14px; color:#eef1f6; font-weight:600;}
 .gcard-body .yr{font-family:var(--mono); font-size:11.5px; color:var(--faint);}
+.gcard-body p{margin:5px 0 0; color:var(--muted); font-size:11px; line-height:1.42;}
 .gcard-body .gcta{display:block; margin-top:auto; padding-top:11px;}
 
 /* ===== modal ===== */
@@ -347,8 +323,15 @@ body{position:relative;}
 }
 
 .home-intro{max-width:600px;}
-.home-intro .hero{font-family:var(--mono); color:var(--accent); font-weight:500; font-size:19px; line-height:1.55; letter-spacing:0; margin:0 0 20px;}
-.home-intro .prose p{font-family:var(--mono); font-size:13.5px; line-height:1.85; color:#c2c8d2;}
+.home-intro .hero{font-family:var(--mono); color:#f3f6fa; font-weight:700; font-size:34px; line-height:1.28; letter-spacing:-.4px; margin:0 0 22px;}
+@media (max-width:640px){ .home-intro .hero{font-size:25px;} }
+.home-intro .prose p{font-family:var(--mono); font-size:14.5px; line-height:1.85; color:#c2c8d2;}
+
+/* hero proof stats, directly under the pitch */
+.hero-metrics{display:flex; flex-wrap:wrap; gap:10px; margin:22px 0 0;}
+.hero-metrics .metric{padding:10px 16px; min-width:auto;}
+.hero-metrics .metric b{font-size:23px;}
+.hero-metrics .metric span{font-size:12.5px;}
 
 /* blog page: cards + right nav + modal */
 .blog-shell{max-width:1080px; margin:0 auto; padding:0 24px;}
