@@ -77,10 +77,12 @@ Playback is capture in reverse, plus one component that earns its keep, the jitt
 - **Frames back to samples.** Unity's audio system asks for whatever number of samples it wants, whenever it wants, so this stage turns our fixed frames back into an on demand sample stream.
 - **Soft clipping and channel mapping,** then the samples are fed into Unity's `OnAudioFilterRead`, and from there it is just another sound playing in the game.
 
+<!-- TODO(ahmed): swap in one real, specific detail here before publishing, e.g. a wrong assumption that cost you time, a platform that broke in a surprising way, or a number you had to tune by ear. That's the one thing I can't write for you without making it up. -->
+
 ## Threading and portability
 
 Two things made this production grade rather than a demo. First, none of the heavy lifting touches the main thread: capture, DSP, encode, decode, and playback all run on their own threads, with lock free diagnostics so I can watch the pipeline without stalling it. Second, all that native code is cross compiled for seven platforms (Windows, Linux, macOS, Android, iOS, visionOS) and kept IL2CPP and AOT safe, so it runs the same on a phone as it does on a PC.
 
-## What is next
+## Where this goes next
 
-This is the map. In the next posts I zoom into the stages that are interesting on their own: how Opus is actually wired in, calling native WebRTC DSP from C# through P/Invoke without leaking or crashing, how the GMM voice detector decides what is speech, and what it takes to cross compile a native audio stack for seven platforms.
+Each stage here is worth its own post eventually: Opus in practice, calling native WebRTC DSP from C# through P/Invoke without leaking, how the GMM detector decides what counts as speech. I'll get to them as I have something concrete to show, alongside shorter posts on whatever I'm actually building.

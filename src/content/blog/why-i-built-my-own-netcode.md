@@ -3,7 +3,6 @@ title: "Why I built my own netcode instead of licensing Photon"
 description: "Replacing a commercial networking stack sounds reckless. Here's the actual reasoning: the bill, the control, and the fact that I already had most of it built."
 pubDate: 2026-07-04
 tags: ["networking", "netcode", "entangle"]
-draft: true
 ---
 
 At Immersed, our multiplayer ran on Photon Fusion, and it worked. So the honest question to open with is the one a good engineering manager would ask me: why rip out something that works and replace it with something you now have to build, own, and support forever?
@@ -42,6 +41,4 @@ If you don't already have deep networking experience, don't. If you can't afford
 
 ## What's next
 
-This is the first post in a series where I take Entangle apart and show how it actually works: the transport abstraction that lets me swap ENet for WebSockets without touching game code, the area-of-interest system that keeps bandwidth flat as rooms fill, and how state replication stays small and self-healing.
-
-Next up: the architecture, from the wire up.
+I'll get into how Entangle actually works in later posts: the transport layer, area-of-interest, state replication. In between, expect shorter posts, clips and notes on whatever I'm actually shipping, rather than a fixed weekly series.
