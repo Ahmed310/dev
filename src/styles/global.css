@@ -295,8 +295,7 @@ body{position:relative;}
 }
 
 .home-intro{max-width:720px; margin:0 auto;}
-.home-intro .hero{font-family:var(--mono); color:#f3f6fa; font-weight:700; font-size:34px; line-height:1.28; letter-spacing:-.4px; margin:0 0 22px; text-align:justify; hyphens:auto;}
-.home-intro .hero .hl{display:block;}
+.home-intro .hero{font-family:var(--mono); color:#f3f6fa; font-weight:700; font-size:34px; line-height:1.28; letter-spacing:-.4px; margin:0 0 22px;}
 @media (max-width:640px){ .home-intro .hero{font-size:25px;} }
 .home-intro .prose p{font-family:var(--mono); font-size:14.5px; line-height:1.85; color:#c2c8d2; text-align:justify; hyphens:auto;}
 
