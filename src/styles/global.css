@@ -262,7 +262,7 @@ body{position:relative;}
 .deco{pointer-events:none; opacity:.7;}
 .deco svg{display:block; height:78px; width:auto;}
 .deco-top{position:absolute; top:90px; right:2px;}
-.deco-bottom{position:absolute; top:150px; right:20px;}
+.deco-bottom{position:absolute; top:115px; right:20px;}
 @media (max-width:1180px){ .col-deco{display:none;} }
 .nd{fill:rgba(126,225,196,.72); animation:sa-pulse 3s ease-in-out infinite alternate;}
 .nd:nth-of-type(2){animation-delay:.5s} .nd:nth-of-type(3){animation-delay:1s} .nd:nth-of-type(4){animation-delay:1.5s} .nd:nth-of-type(5){animation-delay:.8s}
@@ -295,7 +295,7 @@ body{position:relative;}
 }
 
 .home-intro{max-width:720px; margin:0 auto;}
-.home-intro .hero{font-family:var(--mono); color:#f3f6fa; font-weight:700; font-size:34px; line-height:1.28; letter-spacing:-.4px; margin:0 0 22px;}
+.home-intro .hero{font-family:var(--mono); color:#f3f6fa; font-weight:700; font-size:34px; line-height:1.28; letter-spacing:-.4px; margin:0 0 22px; text-align:justify; hyphens:auto;}
 @media (max-width:640px){ .home-intro .hero{font-size:25px;} }
 .home-intro .prose p{font-family:var(--mono); font-size:14.5px; line-height:1.85; color:#c2c8d2; text-align:justify; hyphens:auto;}
 
