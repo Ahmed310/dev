@@ -157,27 +157,6 @@ const experience = [
       </div>
       </div>
 
-      <h2 id="work">featured work</h2>
-
-      <div class="work-grid">
-        {projects.map((p) => (
-          <button class="pcard" data-modal={p.id} data-track="detail_open" data-track-project={p.id}>
-            <div class="pcard-media">
-              {p.preview.type === 'video'
-                ? <video class="card-video" src={`${b}${p.preview.src}#t=0.1`} muted loop playsinline preload="metadata"></video>
-                : <img class="card-img" src={`${b}${p.preview.src}`} alt="" loading="lazy" />}
-              <span class={`badge ${p.badgeType}`}>{p.badge}</span>
-            </div>
-            <div class="pcard-body">
-              <h3>{p.title}</h3>
-              <p>{p.card}</p>
-              <div class="pcard-metrics">{p.metrics.map((m) => (<span><b>{m[0]}</b> {m[1]}</span>))}</div>
-              <span class="pcta">view case study &rarr;</span>
-            </div>
-          </button>
-        ))}
-      </div>
-
       <h2 id="experience">experience</h2>
       <div class="timeline">
         {experience.map((e) => (
@@ -191,10 +170,31 @@ const experience = [
         ))}
       </div>
 
+      <h2 id="work">featured work</h2>
+
+      <div class="work-grid">
+        {projects.map((p) => (
+          <button class="pcard" data-detail={p.id} aria-expanded="false" data-track="detail_open" data-track-project={p.id}>
+            <div class="pcard-media">
+              {p.preview.type === 'video'
+                ? <video class="card-video" src={`${b}${p.preview.src}#t=0.1`} muted loop playsinline preload="metadata"></video>
+                : <img class="card-img" src={`${b}${p.preview.src}`} alt="" loading="lazy" />}
+              <span class={`badge ${p.badgeType}`}>{p.badge}</span>
+            </div>
+            <div class="pcard-body">
+              <h3>{p.title}</h3>
+              <p>{p.card}</p>
+              <div class="pcard-metrics">{p.metrics.map((m) => (<span><b>{m[0]}</b> {m[1]}</span>))}</div>
+              <span class="pcta">view case study &darr;</span>
+            </div>
+          </button>
+        ))}
+      </div>
+
       <h2>games &amp; tools</h2>
       <div class="games-grid">
         {games.map((g) => (
-          <button class="gcard" data-modal={g.id} data-track="detail_open" data-track-project={g.id}>
+          <button class="gcard" data-detail={g.id} aria-expanded="false" data-track="detail_open" data-track-project={g.id}>
             <div class="gcard-media">
               {g.vimeo
                 ? <iframe class="card-video vimeo-bg" src={`https://player.vimeo.com/video/${g.vimeo}?background=1&muted=1&autoplay=1&loop=1&autopause=0`} frameborder="0" allow="autoplay" loading="lazy" tabindex="-1"></iframe>
@@ -204,7 +204,7 @@ const experience = [
                 ? <video class="card-video" src={`${b}${g.video}#t=0.1`} muted loop playsinline preload="metadata"></video>
                 : <span class="gicon">{g.icon}</span>}
             </div>
-            <div class="gcard-body"><h4>{g.name}</h4><span class="yr">{g.yr}</span><p>{g.short}</p><span class="pcta gcta">view &rarr;</span></div>
+            <div class="gcard-body"><h4>{g.name}</h4><span class="yr">{g.yr}</span><p>{g.short}</p><span class="pcta gcta">view &darr;</span></div>
           </button>
         ))}
       </div>
@@ -213,7 +213,7 @@ const experience = [
     {projects.map((p) => (
       <div class="tpl" hidden id={`tpl-${p.id}`}>
         <p class="eyebrow">{p.eyebrow}</p>
-        <h3 class="modal-title">{p.detailTitle}</h3>
+        <h3 class="panel-title">{p.detailTitle}</h3>
         <p class="pintro" set:html={p.intro}></p>
         {p.youtube && (<figure class="vid vfull"><div class="vimeo-wrap"><iframe src={`https://www.youtube.com/embed/${p.youtube}?enablejsapi=1`} frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>{p.youtubeCap && (<figcaption>{p.youtubeCap}</figcaption>)}</figure>)}
         <div class="metrics">{p.metrics.map((m) => (<div class="metric"><b>{m[0]}</b><span>{m[1]}</span></div>))}</div>
@@ -248,7 +248,7 @@ const experience = [
     {games.map((g) => (
       <div class="tpl" hidden id={`tpl-${g.id}`}>
         <p class="eyebrow">games &amp; tools</p>
-        <h3 class="modal-title">{g.name} <span class="modal-yr">{g.yr}</span></h3>
+        <h3 class="panel-title">{g.name} <span class="panel-yr">{g.yr}</span></h3>
         <p class="pintro" set:html={g.desc}></p>
         {g.demo && (<figure class="vid vfull"><div class="vimeo-wrap"><iframe src={`https://www.youtube.com/embed/${g.demo.yt}?enablejsapi=1`} frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div><figcaption>{g.demo.cap}</figcaption></figure>)}
         {g.youtube
@@ -261,43 +261,105 @@ const experience = [
       </div>
     ))}
 
-    <div id="modal" class="modal" hidden>
-      <div class="modal-panel" role="dialog" aria-modal="true">
-        <button class="modal-close" aria-label="Close">&#10005;</button>
-        <div id="modal-body"></div>
-      </div>
-    </div>
   </main>
 </Base>
 
 <script is:inline>
-  const modal = document.getElementById('modal');
-  const body = document.getElementById('modal-body');
-  const closeBtn = modal.querySelector('.modal-close');
+  let openPanel = null;
+  let openTrigger = null;
 
-  function openModal(id) {
+  function closePanel() {
+    if (!openPanel) return;
+    openPanel.querySelectorAll('video').forEach((v) => v.pause());
+    const hadFocusInside = openPanel.contains(document.activeElement);
+    openPanel.remove();
+    if (openTrigger) {
+      openTrigger.setAttribute('aria-expanded', 'false');
+      openTrigger.classList.remove('is-open');
+      if (hadFocusInside) openTrigger.focus();
+    }
+    openPanel = null;
+    openTrigger = null;
+  }
+
+  // Cards in the same visual row share a top offset, regardless of how many
+  // columns the auto-fill grid currently has. Inserting after the last one
+  // keeps the panel from leaving gaps in a partially-filled row. offsetTop is
+  // used (not getBoundingClientRect) because it ignores the hover transform
+  // on .pcard/.gcard, which would otherwise throw off the comparison for
+  // whichever card was just hovered.
+  function rowMembers(grid, card) {
+    const top = card.offsetTop;
+    return [...grid.children].filter(
+      (el) =>
+        (el.classList.contains('pcard') || el.classList.contains('gcard')) &&
+        Math.abs(el.offsetTop - top) < 2,
+    );
+  }
+
+  function openPanelFor(trigger) {
+    const id = trigger.getAttribute('data-detail');
     const tpl = document.getElementById('tpl-' + id);
     if (!tpl) return;
-    body.innerHTML = tpl.innerHTML;
-    modal.removeAttribute('hidden');
-    document.body.style.overflow = 'hidden';
-    const hero = body.querySelector('video');
+
+    const grid = trigger.parentElement;
+    const siblings = rowMembers(grid, trigger);
+    const lastInRow = siblings[siblings.length - 1] || trigger;
+
+    const panel = document.createElement('div');
+    panel.className = 'card-panel';
+    panel.setAttribute('role', 'region');
+    panel.setAttribute('tabindex', '-1');
+    const label = trigger.querySelector('h3, h4');
+    if (label) panel.setAttribute('aria-label', label.textContent + ' details');
+
+    const panelBody = document.createElement('div');
+    panelBody.className = 'panel-body';
+    panelBody.innerHTML = tpl.innerHTML;
+
+    const closeBtn = document.createElement('button');
+    closeBtn.className = 'panel-close';
+    closeBtn.setAttribute('aria-label', (label ? 'Close ' + label.textContent + ' details' : 'Close'));
+    closeBtn.innerHTML = '&#10005;';
+    closeBtn.addEventListener('click', closePanel);
+
+    panel.append(closeBtn, panelBody);
+    lastInRow.after(panel);
+
+    trigger.setAttribute('aria-expanded', 'true');
+    trigger.classList.add('is-open');
+    openPanel = panel;
+    openTrigger = trigger;
+
+    const hero = panelBody.querySelector('video');
     if (hero) { hero.muted = true; hero.dataset.autoplayed = '1'; hero.play().catch(() => {}); }
-    closeBtn.focus();
-  }
-  function closeModal() {
-    modal.setAttribute('hidden', '');
-    body.querySelectorAll('video').forEach((v) => v.pause());
-    body.innerHTML = '';
-    document.body.style.overflow = '';
+
+    panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    panel.focus();
   }
 
-  document.querySelectorAll('[data-modal]').forEach((el) => {
-    el.addEventListener('click', () => openModal(el.getAttribute('data-modal')));
+  document.querySelectorAll('[data-detail]').forEach((el) => {
+    el.addEventListener('click', (e) => {
+      const reopening = openTrigger === el;
+      // A click that only closes the already-open panel isn't a new "open";
+      // stop it from also bubbling into Base.astro's detail_open tracking.
+      if (reopening) e.stopPropagation();
+      closePanel();
+      if (!reopening) openPanelFor(el);
+    });
   });
-  closeBtn.addEventListener('click', closeModal);
-  modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
-  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !modal.hasAttribute('hidden')) closeModal(); });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && openPanel) closePanel();
+  });
+
+  // Column count can change across the resize, which would strand the panel
+  // after the wrong row; closing it is simpler and safer than repositioning.
+  let resizeTimer;
+  window.addEventListener('resize', () => {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(() => { if (openPanel) closePanel(); }, 150);
+  });
 
   const io = new IntersectionObserver((entries) => {
     entries.forEach((entry) => {
@@ -306,5 +368,8 @@ const experience = [
       else { v.pause(); }
     });
   }, { threshold: 0.35 });
-  document.querySelectorAll('.card-video').forEach((v) => io.observe(v));
+  // .card-video is also used on non-<video> previews (youtube poster <img>,
+  // vimeo background <iframe>) for shared object-fit:cover sizing; scope the
+  // selector to real <video> elements so play()/pause() has something to call.
+  document.querySelectorAll('video.card-video').forEach((v) => io.observe(v));
 </script>

@@ -51,9 +51,9 @@ builds are silent by design. **If the site moves to a custom domain, update the 
 
 | Event                | Where                                     | Params                         |
 | -------------------- | ----------------------------------------- | ------------------------------ |
-| `detail_open`        | project/game card → case-study modal      | `project`                      |
-| `project_link_click` | links inside modals (docs, repo, store…)  | `label`, `project`, `link_url` |
-| `video_play`         | modal `<video>` user-initiated play       | `label` (file), `project`      |
+| `detail_open`        | project/game card → inline detail panel   | `project`                      |
+| `project_link_click` | links inside detail panels (docs, repo…)  | `label`, `project`, `link_url` |
+| `video_play`         | detail panel `<video>` user-initiated play | `label` (file), `project`     |
 | `video_complete`     | non-looping `<video>` played to end       | `label`, `project`             |
 | `social_click`       | footer github/linkedin/blog               | `label`, `link_url`            |
 | `resume_click`       | nav/footer résumé download                | `label`, `link_url`            |
@@ -61,12 +61,12 @@ builds are silent by design. **If the site moves to a custom domain, update the 
 
 Notes:
 - Ambient card-preview videos (muted, no controls, autoplay on scroll) are deliberately NOT
-  counted as `video_play`; neither is the modal's automatic hero autoplay. Only user-initiated
-  plays of controlled videos count.
-- Looping modal videos never fire `video_complete` (browsers don't emit `ended` on loop) —
+  counted as `video_play`; neither is the detail panel's automatic hero autoplay. Only
+  user-initiated plays of controlled videos count.
+- Looping detail-panel videos never fire `video_complete` (browsers don't emit `ended` on loop) —
   judge video interest by `video_play`.
 - YouTube embeds carry `?enablejsapi=1`, so GA4 enhanced measurement can report
-  `video_start`/`video_progress`/`video_complete` for them (best-effort — the modal clones
+  `video_start`/`video_progress`/`video_complete` for them (best-effort — the panel clones
   iframes dynamically).
 - GA4 enhanced measurement adds `page_view`, `scroll` (90%), and outbound `click` automatically.
   Never sum the automatic `click` with `social_click`/`project_link_click` — they intentionally

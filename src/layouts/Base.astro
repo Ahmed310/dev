@@ -52,8 +52,8 @@ const { title, description = 'Game developer building real-time multiplayer syst
 
       // Video engagement. Media events don't bubble, so listen in the capture
       // phase. Ambient previews (no controls, muted autoplay on scroll) are
-      // not engagement and are skipped; so is the modal's programmatic hero
-      // autoplay, which stamps data-autoplayed before calling play().
+      // not engagement and are skipped; so is the detail panel's programmatic
+      // hero autoplay, which stamps data-autoplayed before calling play().
       function videoParams(video: HTMLVideoElement): Record<string, string> {
         const file = video.currentSrc.split('/').pop()?.split('#')[0] || 'video';
         const params: Record<string, string> = { label: video.dataset.trackLabel ?? file };
