@@ -106,30 +106,6 @@ const games = [
   { id: 'brawl', name: 'Brawl Stars Prototype', yr: '2021', icon: 'BS', video: '/media/games/map_editor.mp4', videoCap: 'The custom map editor I built for designing and iterating on arenas.', demo: { yt: '0tlP0HOWCVc', cap: 'Gameplay demo: authoritative server, client-side prediction and lag compensation.' }, short: 'Authoritative server; client prediction', desc: 'A hobby prototype recreating Brawl Stars-style top-down multiplayer in Unity. The server is <strong>fully authoritative</strong>, written in C# with <strong>ENet-CSharp</strong> for networking. On top of it I implemented <strong>client-side prediction</strong>, <strong>lag compensation</strong>, and <strong>Network LOD</strong> (each player keeps a proximity list of nearby entities), plus <strong>custom 2D physics</strong> on the server for entity and map collision. I also built a dedicated <strong>map editor</strong> for designing arenas.', links: [['gameplay demo', 'https://www.youtube.com/watch?v=0tlP0HOWCVc']] },
 ];
 
-const experience = [
-  { role: 'Senior Software Developer', company: 'Immersed Inc.', url: 'https://immersed.com/', dates: 'Nov 2022 – Present',
-    points: [
-      'Replaced Photon Fusion with my own networking framework (Entangle), cutting monthly cloud infrastructure cost by ~65%.',
-      'Scaled a single shared VR room to 100+ concurrent users via area-of-interest filtering and delta replication.',
-      'Owned the real-time collaboration feature end to end: networked avatars, spatial voice, and a cross-platform VoIP stack.',
-    ] },
-  { role: 'Senior Software Developer', company: 'Arthur Technologies', url: 'https://arthur.digital/', dates: 'Dec 2019 – Oct 2022',
-    points: [
-      'Led a ground-up WebGL re-architecture that replaced costly AWS AppStream streaming with install-free browser access.',
-      'Got 100+ users into one VR room on standalone Quest with network LOD and a Smart Loading System.',
-      'Designed a networked physics microservice and a fault-tolerant DLC/content-delivery system.',
-    ] },
-  { role: 'Senior Software Developer', company: 'Mega Particle (PokerVR)', dates: 'Apr 2018 – Nov 2019',
-    points: [
-      'Ported PokerVR to Oculus Quest in 6 months as a ground-up rebuild, shipped on the Oculus Store on schedule.',
-      'Built studio-wide build automation and an automated character pipeline, cutting per-character setup from ~3 hours to 5-10 minutes.',
-    ] },
-  { role: 'Game Engineer (Junior to Senior)', company: 'Frag Games', dates: 'Nov 2014 – Mar 2018',
-    points: [
-      'Led client-side architecture and core gameplay for Epic Battles of History, shipped on Steam.',
-      'Built crafting, trading, and zone-selection systems for Coda Quest, and mentored client engineers.',
-    ] },
-];
 ---
 <Base title="Muhammad Ahmed · game developer & real-time systems" decor="projects">
   <main>
@@ -155,19 +131,6 @@ const experience = [
         <span class="k">stack</span>
         <span class="v"><span>C#</span><span>.NET&nbsp;8</span><span>Unity</span><span>C/C++</span><span>WebGL</span><span>AWS</span><span>real-time&nbsp;netcode</span></span>
       </div>
-      </div>
-
-      <h2 id="experience">experience</h2>
-      <div class="timeline">
-        {experience.map((e) => (
-          <div class="tl-row">
-            <div class="tl-head">
-              <span class="tl-role">{e.role} · {e.url ? <a class="tl-co" href={e.url} target="_blank" rel="noopener">{e.company}</a> : <span class="tl-co">{e.company}</span>}</span>
-              <span class="tl-dates">{e.dates}</span>
-            </div>
-            <ul>{e.points.map((pt) => (<li>{pt}</li>))}</ul>
-          </div>
-        ))}
       </div>
 
       <h2 id="work">featured work</h2>

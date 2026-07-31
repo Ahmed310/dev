@@ -87,16 +87,6 @@ footer .wrap{display:flex; flex-wrap:wrap; gap:20px; align-items:center; justify
   padding:16px; background:#0d1015;
 }
 /* experience timeline */
-.timeline{display:flex; flex-direction:column; margin:8px 0 0;}
-.tl-row{padding:18px 0; border-top:1px solid var(--border);}
-.tl-row:first-child{border-top:0; padding-top:8px;}
-.tl-head{display:flex; flex-wrap:wrap; justify-content:space-between; align-items:baseline; gap:6px 16px;}
-.tl-role{font-size:16px; font-weight:600; color:#eef1f6;}
-.tl-co{color:var(--accent); font-weight:600;}
-.tl-co:hover{text-decoration:underline;}
-.tl-dates{font-family:var(--mono); font-size:12.5px; color:var(--faint); white-space:nowrap;}
-.tl-row ul{margin:9px 0 0; padding-left:18px;}
-.tl-row li{color:var(--muted); font-size:14px; line-height:1.6; margin:0 0 4px;}
 
 /* blog index */
 .postlist{display:flex; flex-direction:column; margin-top:8px;}
@@ -173,7 +163,7 @@ footer .wrap{display:flex; flex-wrap:wrap; gap:20px; align-items:center; justify
 .pcta{font-family:var(--mono); font-size:12.5px; color:var(--accent); display:inline-block; transition:transform .15s ease;}
 
 /* games grid */
-.games-grid{display:grid; grid-template-columns:repeat(auto-fill, minmax(150px,1fr)); gap:14px; margin:8px 0 8px;}
+.games-grid{display:grid; grid-template-columns:repeat(auto-fill, minmax(180px,1fr)); gap:14px; margin:8px 0 8px;}
 .gcard{display:flex; flex-direction:column; text-align:left; padding:0; background:var(--bg-2); border:1px solid var(--border); border-radius:12px; overflow:hidden; cursor:pointer; font:inherit; color:inherit; transition:border-color .15s ease, transform .15s ease;}
 .gcard:hover{border-color:#2f3a49; transform:translateY(-2px);}
 .gcard-media{aspect-ratio:4/3; display:flex; align-items:center; justify-content:center; overflow:hidden; background:linear-gradient(135deg,#1b2130,#12151b);}
@@ -306,7 +296,7 @@ body{position:relative;}
  100%{transform:translate(0,-6px)}
 }
 
-.home-intro{max-width:720px;}
+.home-intro{max-width:720px; margin:0 auto;}
 .home-intro .hero{font-family:var(--mono); color:#f3f6fa; font-weight:700; font-size:34px; line-height:1.28; letter-spacing:-.4px; margin:0 0 22px;}
 @media (max-width:640px){ .home-intro .hero{font-size:25px;} }
 .home-intro .prose p{font-family:var(--mono); font-size:14.5px; line-height:1.85; color:#c2c8d2;}
