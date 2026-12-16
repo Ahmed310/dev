@@ -84,6 +84,14 @@ const projects = [
 ];
 
 const games = [
+  { id: 'midnightbrag', name: 'Midnight Brag', yr: '2026', video: '/media/midnightbrag/trailer_720p.mp4', videoCap: 'Midnight Brag game trailer.', short: 'Built solo; live on Meta Quest (Early Access)', desc: 'A multiplayer version of <strong>Three Card Brag</strong>, an ancestor of poker, that I built <strong>solo in about five months</strong>. One <strong>Unity 6</strong> / URP codebase targets Quest, PC VR, PC and Android. It launched in free <strong>Early Access on the Meta Quest Horizon Store</strong> on 2 Dec 2026, and I shipped an update on 11 Dec. Steam lists it as Coming Soon, and the Android build is in closed testing on Google Play.', body: [
+    { h: 'Architecture', p: 'I built OmniBase, my Unity framework for startup, dependency injection, object pooling and Addressables loading. Its event bus makes no allocations.' },
+    { h: 'Server-authoritative multiplayer', p: 'Tables run on my own FigNet and Entangle stack. A server module enforces the rules and holds coins in escrow, and my FnVoice engine handles table, party and proximity voice chat with Opus.' },
+    { h: 'Live-ops backend', p: 'My own ASP.NET Core backend with Postgres and Redis handles accounts, wallets and the transaction ledger, the shop catalog and entitlements, friends and presence, leaderboards and remote config. I deploy it with Docker and Terraform.' },
+    { h: 'CI/CD and releases', p: 'Headless builds are pinned to Git commits. Release gates check the catalog and build number before the pipeline publishes to Meta release channels, Steam branches and Google Play tracks. Every pull request goes through automated tests and code review.' },
+    { h: 'Quest performance', p: 'On Quest 2 I cut the Nexus hub from 546 draw batches to 266 and SetPass calls from 232 to 66.' },
+    { h: 'The game', p: 'A five-club campaign with six AI opponents, 32-entrant AI tournaments, live tables in a social hub and private Homes for friends.' },
+  ], links: [['meta quest store', 'https://www.meta.com/experiences/midnight-brag-before-poker/1445054972024209/'], ['steam', 'https://store.steampowered.com/app/5488260/'], ['midnight-brag.com', 'https://midnight-brag.com/']] },
   { id: 'pokervr', name: 'PokerVR', yr: '2018–19', icon: 'PV', youtube: '5L2ZmlkTF1Y',
     short: 'Draw calls cut ~40 → 1; shipped on 3 platforms',
     desc: 'Social VR poker with a live community. I built the Quest version from the ground up, reusing only the existing backend, and shipped it on the store; it is the version still live today. I owned the systems that let a small team move fast across Rift, Gear/Go and Quest: an automated character pipeline, a draw-call optimization that took the friends UI from roughly 40 draw calls to 1, and a single-codebase build pipeline spanning every platform.',
@@ -118,6 +126,8 @@ const games = [
         <p>I'm a game developer with <strong>11+ years</strong> across shipped games and VR productivity apps. Most of that time has gone into one problem wearing different costumes: how do you keep <strong>hundreds of people in sync, in real time</strong>, without the latency or the cloud bill getting out of hand? At <strong>Arthur</strong> I built network LOD and rebuilt the app around WebGL so 100+ people could share a VR room in a browser with no install. At <strong>Immersed</strong> I did the same kind of scaling on my own networking stack instead of a third-party one, which also cut monthly infrastructure cost by around <strong>65%</strong>.</p>
 
         <p>That stack is open: <strong>FigNet</strong>, a transport-agnostic .NET networking framework; <strong>Entangle</strong>, the room layer that scales a single room past 300 players; and <strong>FnVoice</strong>, a voice engine that replaces a commercial dependency. I trust measurements more than opinions, like working close to the metal (.NET, Unity, a fair amount of C++ interop), and like handing other engineers tools that make the hard thing easy.</p>
+
+        <p>My latest solo game, <strong>Midnight Brag</strong>, has been live in Early Access on Meta Quest since December 2026.</p>
       </div>
 
       <div class="metrics hero-metrics">
